@@ -1,0 +1,53 @@
+{
+    "session_id": "test-room",
+    "duration_breakdown": {
+        "human_speaking_seconds": 45.3,
+        "agent_speaking_seconds": 67.8,
+        "silence_seconds": 12.9,
+        "total_seconds": 126
+    },
+    "event_counts": {
+        "interrogation": 12,
+        "negotiation": 5,
+        "objection_handling": 3,
+        "explanation": 18,
+        "clarification": 8
+    },
+    "sentiment_analysis": {
+        "positive_percentage": 72,
+        "negative_percentage": 5,
+        "neutral_percentage": 20,
+        "frustration_percentage": 3
+    },
+    "conversation_metrics": {
+        "talk_to_listen_ratio": 1.5,
+        "interruption_count": 2,
+        "average_response_time_ms": 1200,
+        "question_count": 12,
+        "successful_objection_handling": 3
+    },
+    "extracted_keywords": [
+        "pricing",
+        "integration",
+        "CRM",
+        "real-time analytics",
+        "sentiment analysis",
+        "implementation timeline",
+        "customer service",
+        "quality monitoring"
+    ],
+    "identified_topics": [
+        "Product Features",
+        "Pricing Discussion",
+        "Technical Integration",
+        "Implementation Timeline",
+        "Use Case Analysis"
+    ],
+    "ai_generated_summary": "Highly successful sales conversation with strong customer engagement. The prospect demonstrated clear pain points around quality monitoring and real-time insights for their 500 daily calls. Agent effectively positioned Solyrix's real-time analytics capabilities and addressed integration concerns. Customer showed high purchase intent with concrete timeline (next quarter). Sentiment remained overwhelmingly positive throughout. Recommended next steps: send detailed proposal and schedule technical integration call.",
+    "performance_scores": {
+        "overall_quality": 92,
+        "customer_satisfaction_predicted": 88,
+        "agent_effectiveness": 94,
+        "conversation_flow": 90
+    }
+}
