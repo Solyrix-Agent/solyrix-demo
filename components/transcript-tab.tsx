@@ -1,12 +1,12 @@
 "use client"
 
 import {
-    AudioPlayerButton,
-    AudioPlayerDuration,
-    AudioPlayerProvider,
-    AudioPlayerSpeedButtonGroup,
-    AudioPlayerTime,
-    useAudioPlayer,
+  AudioPlayerButton,
+  AudioPlayerDuration,
+  AudioPlayerProvider,
+  AudioPlayerSpeedButtonGroup,
+  AudioPlayerTime,
+  useAudioPlayer,
 } from "@/components/ui/audio-player"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Orb } from "@/components/ui/orb"
@@ -38,15 +38,15 @@ export default function TranscriptTab({ transcriptUrl, recordingUrl }: Transcrip
 // Component that displays scrolling waveform animation
 function WaveformPlayer() {
   const player = useAudioPlayer<Track>()
-  
+
   // Generate waveform data for the animation
-  const waveformData = useMemo(() => 
+  const waveformData = useMemo(() =>
     Array.from({ length: 80 }, (_, i) => {
       const base = 0.3 + Math.sin(i * 0.35) * 0.2
       const variation = Math.sin(i * 0.7) * 0.15 + Math.cos(i * 0.5) * 0.12
       return Math.max(0.12, Math.min(0.85, base + variation))
-    }), 
-  [])
+    }),
+    [])
 
   return (
     <ScrollingWaveform
@@ -114,11 +114,11 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
   useEffect(() => {
     const fetchData = async () => {
       let retries = 0
-      const maxRetries = 30
+      const maxRetries = 300
 
       while (retries < maxRetries) {
         try {
-          const response = await fetch(transcriptUrl)
+          const response = await fetch(`/api/proxy?url=${encodeURIComponent(transcriptUrl)}`)
           if (response.ok) {
             const result = await response.json()
             setMessages(adaptTranscriptData(result))
@@ -130,7 +130,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
         }
 
         retries++
-        await new Promise((resolve) => setTimeout(resolve, 1000))
+        await new Promise((resolve) => setTimeout(resolve, 2000))
       }
 
       setError("Failed to load transcript data")
@@ -253,7 +253,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
             {/* ElevenLabs Orb Visualization */}
             <div className="flex items-center justify-center">
               <div className="relative w-24 h-24 sm:w-32 sm:h-32">
-                <Orb 
+                <Orb
                   colors={["#5170ff", "#a8b8ff"]}
                   agentState={player.isPlaying ? "talking" : player.activeItem ? "listening" : null}
                   className="w-full h-full"
@@ -296,7 +296,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-gray-600">Speed</span>
-                <AudioPlayerSpeedButtonGroup 
+                <AudioPlayerSpeedButtonGroup
                   speeds={[0.5, 1, 1.5, 2]}
                   className="gap-1"
                 />

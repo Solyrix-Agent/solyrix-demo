@@ -20,11 +20,11 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
   useEffect(() => {
     const fetchData = async () => {
       let retries = 0
-      const maxRetries = 30
+      const maxRetries = 300
 
       while (retries < maxRetries) {
         try {
-          const response = await fetch(reportUrl)
+          const response = await fetch(`/api/proxy?url=${encodeURIComponent(reportUrl)}`)
           if (response.ok) {
             const result = await response.json()
             // Use adapter to compress events into nodes
@@ -38,7 +38,7 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
         }
 
         retries++
-        await new Promise((resolve) => setTimeout(resolve, 1000))
+        await new Promise((resolve) => setTimeout(resolve, 2000))
       }
 
       setError("Failed to load flow data")
@@ -178,7 +178,7 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
                       <div className="mt-3 pt-3 border-t border-gray-100 animate-fadeInUp">
                         {/* Raw Message */}
                         <p className="text-[11px] text-gray-600 leading-relaxed bg-gray-50/80 px-2 py-1.5 rounded-md mb-2 italic">{node.message}</p>
-                        
+
                         {/* Compact Info Grid */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-2 sm:gap-x-3 gap-y-1.5 text-[10px] mb-2">
                           <div className="flex items-center gap-1">

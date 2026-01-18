@@ -18,11 +18,11 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
   useEffect(() => {
     const fetchData = async () => {
       let retries = 0
-      const maxRetries = 30
+      const maxRetries = 300
 
       while (retries < maxRetries) {
         try {
-          const response = await fetch(analyticsUrl)
+          const response = await fetch(`/api/proxy?url=${encodeURIComponent(analyticsUrl)}`)
           if (response.ok) {
             const result = await response.json()
             setData(adaptAnalyticsData(result))
@@ -34,7 +34,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         }
 
         retries++
-        await new Promise((resolve) => setTimeout(resolve, 1000))
+        await new Promise((resolve) => setTimeout(resolve, 2000))
       }
 
       setError("Failed to load analytics data")
@@ -151,7 +151,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         {/* Event Types */}
         <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
           <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#e8ecff] rounded-lg">
                 <BarChart3 className="w-4 h-4 text-[#5170ff]" />
               </div>
@@ -174,7 +174,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
                     <div className="w-full bg-gray-100 rounded-full h-2">
                       <div
                         className="h-2 rounded-full transition-all"
-                        style={{ 
+                        style={{
                           width: `${percentage}%`,
                           backgroundColor: barColors[index % barColors.length]
                         }}
@@ -190,7 +190,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         {/* Customer Sentiment - Matching Reference Image Style */}
         <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
           <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#e8f5e9] rounded-lg">
                 <Smile className="w-4 h-4 text-[#66bb6a]" />
               </div>
@@ -229,7 +229,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         {/* Keywords */}
         <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
           <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#e8ecff] rounded-lg">
                 <Tag className="w-4 h-4 text-[#5170ff]" />
               </div>
@@ -265,7 +265,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         {/* Topics */}
         <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
           <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#fff8e1] rounded-lg">
                 <Target className="w-4 h-4 text-[#f59e0b]" />
               </div>
@@ -283,8 +283,8 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
                 ]
                 const color = topicColors[index % topicColors.length]
                 return (
-                  <div 
-                    key={index} 
+                  <div
+                    key={index}
                     className="p-2 sm:p-3 rounded-lg text-gray-700 text-xs sm:text-sm border-l-4 transition-all hover:translate-x-1"
                     style={{ borderLeftColor: color.border, backgroundColor: color.bg }}
                   >
