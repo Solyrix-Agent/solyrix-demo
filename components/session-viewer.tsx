@@ -4,7 +4,7 @@ import type { CallURLs, ConsultationData } from "@/app/page"
 import AnalyticsTab from "@/components/analytics-tab"
 import FlowTab from "@/components/flow-tab"
 import TranscriptTab from "@/components/transcript-tab"
-import { ArrowLeft, BarChart3, MessageCircle, Zap } from "lucide-react"
+import { ArrowLeft, BarChart3, Captions, ChartArea, MessageCircle, Workflow, Zap } from "lucide-react"
 import { useState } from "react"
 
 interface SessionViewerProps {
@@ -35,7 +35,7 @@ export default function SessionViewer({ callUrls, consultationData, onReset }: S
       {/* Header - mimics PlaygroundHeader roughly but simplified */}
       <div className="flex items-center justify-between pb-4 shrink-0">
         <div className="flex items-center gap-4">
-          <h1 className="text-lg font-semibold text-theme-primary tracking-tight">Session Replay</h1>
+          <h1 className="text-lg font-semibold text-theme-primary tracking-tight">Session Analysis</h1>
           <span className="text-xs text-theme-muted font-mono px-2 py-1 rounded bg-theme-secondary/30 border border-theme-secondary">
             {callUrls.roomName}
           </span>
@@ -44,9 +44,9 @@ export default function SessionViewer({ callUrls, consultationData, onReset }: S
         {/* Tab Switcher - visually similar to playground mobile tabs or button group */}
         <div className="flex bg-theme-secondary/30 rounded-lg p-1 border border-theme-secondary">
           {[
-            { id: "flow", icon: Zap, label: "Flow" },
-            { id: "analytics", icon: BarChart3, label: "Analytics" },
-            { id: "transcript", icon: MessageCircle, label: "Transcript" }
+            { id: "flow", icon: Workflow, label: "Flow" },
+            { id: "analytics", icon: ChartArea, label: "Analytics" },
+            { id: "transcript", icon: Captions, label: "Transcript" }
           ].map(tab => (
             <button
               key={tab.id}

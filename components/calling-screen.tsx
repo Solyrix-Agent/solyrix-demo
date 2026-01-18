@@ -60,12 +60,22 @@ export default function CallingScreen({ consultationData, onCallInitiated, onErr
         throw new Error(errorMessage)
       }
 
+      const finalRoomName = result.roomName || roomName
+
+      // Fetch call logs to get the URLs from metadata
+      console.log('Fetching call logs for room:', finalRoomName)
+      const callLogs = await fetchCallLogs(finalRoomName)
+
+      if (!callLogs) {
+        throw new Error('Failed to retrieve call log details')
+      }
+
       onCallInitiated({
-        roomName: result.roomName || roomName,
-        transcriptUrl: result.transcriptUrl,
-        reportUrl: result.reportUrl,
-        analyticsUrl: result.analyticsUrl,
-        recordingUrl: result.recordingUrl,
+        roomName: finalRoomName,
+        transcriptUrl: callLogs.metadata.transcriptUrl,
+        reportUrl: callLogs.metadata.reportUrl,
+        analyticsUrl: callLogs.metadata.analyticsUrl,
+        recordingUrl: callLogs.metadata.recordingUrl,
       })
     } catch (err) {
       const message = err instanceof Error ? err.message : "Failed to initiate call"
@@ -87,6 +97,36 @@ export default function CallingScreen({ consultationData, onCallInitiated, onErr
       setError(message)
       setRetrying(false)
     }
+  }
+
+  const fetchCallLogs = async (roomName: string): Promise<any> => {
+    const maxRetries = 3
+    const retryDelay = 2000
+
+    for (let attempt = 0; attempt < maxRetries; attempt++) {
+      try {
+        const response = await fetch(`${process.env.BASE_URL}/getcalllogs`)
+
+        if (!response.ok) {
+          console.error(`Attempt ${attempt + 1}: Failed to fetch call logs`)
+          if (attempt < maxRetries - 1) await new Promise(r => setTimeout(r, retryDelay))
+          continue
+        }
+
+        const logs = await response.json()
+        const callLog = logs.find((log: any) => log.roomname === roomName)
+
+        if (callLog) return callLog
+
+        console.warn(`Attempt ${attempt + 1}: Call log not found`)
+        if (attempt < maxRetries - 1) await new Promise(r => setTimeout(r, retryDelay))
+      } catch (error) {
+        console.error(`Attempt ${attempt + 1}: Error:`, error)
+        if (attempt < maxRetries - 1) await new Promise(r => setTimeout(r, retryDelay))
+      }
+    }
+
+    return null
   }
 
   const hasInitiatedRef = useRef(false)
