@@ -105,7 +105,7 @@ export default function CallingScreen({ consultationData, onCallInitiated, onErr
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const response = await fetch(`${process.env.BASE_URL}/getcalllogs`)
+        const response = await fetch('/api/call-logs')
 
         if (!response.ok) {
           console.error(`Attempt ${attempt + 1}: Failed to fetch call logs`)
