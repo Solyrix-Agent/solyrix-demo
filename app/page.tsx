@@ -3,15 +3,12 @@
 import CallingScreen from "@/components/calling-screen"
 import ConsultationForm from "@/components/consultation-form"
 import SessionViewer from "@/components/session-viewer"
+import { ThemeToggle } from "@/components/theme-toggle"
 import WaitingScreen from "@/components/waiting-screen"
 import { useState } from "react"
 
 export interface ConsultationData {
-  name: string
-  email: string
   phone: string
-  occupation: string
-  requirements: string
 }
 
 export interface CallURLs {
@@ -54,31 +51,38 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-white">
-      {state === "form" && (
-        <ConsultationForm onSubmit={handleFormSubmit} />
-      )}
-      {state === "calling" && consultationData && (
-        <CallingScreen 
-          consultationData={consultationData} 
-          onCallInitiated={handleCallInitiated}
-          onError={handleReset}
-        />
-      )}
-      {state === "waiting" && callUrls && (
-        <WaitingScreen 
-          callUrls={callUrls} 
-          onDataReady={handleDataReady}
-          onTimeout={handleReset}
-        />
-      )}
-      {state === "dashboard" && callUrls && consultationData && (
-        <SessionViewer 
-          callUrls={callUrls} 
-          consultationData={consultationData} 
-          onReset={handleReset} 
-        />
-      )}
+    <main className="relative min-h-screen flex flex-col items-center justify-center p-4 bg-theme-primary overflow-hidden font-sans">
+      {/* Background Grid & Gradient */}
+      <div className="absolute inset-0 w-full h-full bg-grid-small pointer-events-none opacity-40"></div>
+      <div className="absolute inset-0 w-full h-full bg-theme-primary [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] pointer-events-none"></div>
+
+      <div className="relative z-10 w-full max-w-4xl flex flex-col items-center justify-center">
+        {state === "form" && (
+          <ConsultationForm onSubmit={handleFormSubmit} />
+        )}
+        {state === "calling" && consultationData && (
+          <CallingScreen
+            consultationData={consultationData}
+            onCallInitiated={handleCallInitiated}
+            onError={handleReset}
+          />
+        )}
+        {state === "waiting" && callUrls && (
+          <WaitingScreen
+            callUrls={callUrls}
+            onDataReady={handleDataReady}
+            onTimeout={handleReset}
+          />
+        )}
+        {state === "dashboard" && callUrls && consultationData && (
+          <SessionViewer
+            callUrls={callUrls}
+            consultationData={consultationData}
+            onReset={handleReset}
+          />
+        )}
+      </div>
+      <ThemeToggle />
     </main>
   )
 }

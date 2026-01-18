@@ -4,7 +4,7 @@ export async function POST(request: NextRequest) {
     try {
         const body = await request.json()
 
-        const response = await fetch("https://solyrix-backend-746597987283.us-central1.run.app/call", {
+        const response = await fetch(`${process.env.BASE_URL}/call`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -14,10 +14,18 @@ export async function POST(request: NextRequest) {
         })
 
         if (!response.ok) {
-            const errorText = await response.text()
-            console.error("Backend error:", response.status, errorText)
+            let errorData;
+            try {
+                errorData = await response.json();
+            } catch (e) {
+                errorData = { details: await response.text() };
+            }
+
             return NextResponse.json(
-                { error: `Backend error: ${response.status} ${response.statusText}`, details: errorText },
+                {
+                    error: errorData.message || errorData.error || `Backend error: ${response.status}`,
+                    details: errorData
+                },
                 { status: response.status }
             )
         }

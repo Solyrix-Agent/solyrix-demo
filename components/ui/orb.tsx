@@ -24,7 +24,7 @@ type OrbProps = {
 }
 
 export function Orb({
-  colors = ["#CADCFC", "#A0B9D1"],
+  colors = [ "#abbaff", "#899eff"],
   colorsRef,
   resizeDebounce = 100,
   seed,

@@ -4,9 +4,6 @@ import type { CallURLs, ConsultationData } from "@/app/page"
 import AnalyticsTab from "@/components/analytics-tab"
 import FlowTab from "@/components/flow-tab"
 import TranscriptTab from "@/components/transcript-tab"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ArrowLeft, BarChart3, MessageCircle, Zap } from "lucide-react"
 import { useState } from "react"
 
@@ -16,101 +13,89 @@ interface SessionViewerProps {
   onReset: () => void
 }
 
+// Mimic PlaygroundTile
+const Tile = ({ title, children, className = "" }: { title?: string, children: React.ReactNode, className?: string }) => (
+  <div className={`flex flex-col rounded-xl bg-theme-secondary/30 backdrop-blur-sm border border-theme-secondary text-theme-primary ${className}`}>
+    {title && (
+      <div className="flex items-center justify-center text-[10px] uppercase py-2 border-b border-theme-secondary tracking-[0.15em] text-theme-muted font-medium bg-theme-tertiary/30">
+        <h2>{title}</h2>
+      </div>
+    )}
+    <div className="p-4 w-full h-full overflow-hidden">
+      {children}
+    </div>
+  </div>
+)
+
 export default function SessionViewer({ callUrls, consultationData, onReset }: SessionViewerProps) {
   const [activeTab, setActiveTab] = useState("flow")
 
   return (
-    <div className="min-h-screen bg-white p-3 sm:p-4 md:p-8">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8 animate-fadeInUp">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
-            <div>
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-1 sm:mb-2">
-                Session Replay
-              </h1>
-              <p className="text-gray-600">
-                Room: <span className="font-semibold text-black">{callUrls.roomName}</span>
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <Button
-                onClick={onReset}
-                variant="outline"
-                className="gap-2 border-gray-300 hover:bg-gray-50 text-gray-700 bg-white"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                New Consultation
-              </Button>
-            </div>
-          </div>
-
-          {/* User Info Card */}
-          <Card className="border border-gray-200 bg-white shadow-sm">
-            <CardContent className="pt-6">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
-                <div>
-                  <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Name</p>
-                  <p className="font-semibold text-black text-sm sm:text-base truncate">{consultationData.name}</p>
-                </div>
-                <div>
-                  <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Email</p>
-                  <p className="font-semibold text-black text-sm sm:text-base truncate">{consultationData.email}</p>
-                </div>
-                <div>
-                  <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Phone</p>
-                  <p className="font-semibold text-black text-sm sm:text-base">{consultationData.phone}</p>
-                </div>
-                <div>
-                  <p className="text-xs sm:text-sm text-gray-600 mb-0.5 sm:mb-1">Occupation</p>
-                  <p className="font-semibold text-black text-sm sm:text-base truncate">{consultationData.occupation}</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+    <div className="min-h-screen p-4 flex flex-col h-screen overflow-hidden">
+      {/* Header - mimics PlaygroundHeader roughly but simplified */}
+      <div className="flex items-center justify-between pb-4 shrink-0">
+        <div className="flex items-center gap-4">
+          <h1 className="text-lg font-semibold text-theme-primary tracking-tight">Session Replay</h1>
+          <span className="text-xs text-theme-muted font-mono px-2 py-1 rounded bg-theme-secondary/30 border border-theme-secondary">
+            {callUrls.roomName}
+          </span>
         </div>
 
-        {/* Tabs */}
-        <div className="animate-fadeInUp">
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <div className="sticky top-4 z-10 mb-6">
-              <TabsList className="inline-flex w-auto mx-auto bg-gray-50 border border-gray-200 p-0.5 sm:p-1 rounded-full shadow-sm">
-                <TabsTrigger 
-                  value="flow" 
-                  className="gap-1 sm:gap-2 px-3 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 data-[state=active]:bg-[#5170ff] data-[state=active]:text-white data-[state=active]:shadow-md text-gray-600 hover:text-gray-800"
-                >
-                  <Zap className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  <span className="hidden xs:inline sm:inline">Flow</span>
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="analytics" 
-                  className="gap-1 sm:gap-2 px-3 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 data-[state=active]:bg-[#5170ff] data-[state=active]:text-white data-[state=active]:shadow-md text-gray-600 hover:text-gray-800"
-                >
-                  <BarChart3 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  <span className="hidden xs:inline sm:inline">Analytics</span>
-                </TabsTrigger>
-                <TabsTrigger 
-                  value="transcript" 
-                  className="gap-1 sm:gap-2 px-3 sm:px-6 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 data-[state=active]:bg-[#5170ff] data-[state=active]:text-white data-[state=active]:shadow-md text-gray-600 hover:text-gray-800"
-                >
-                  <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  <span className="hidden xs:inline sm:inline">Transcript</span>
-                </TabsTrigger>
-              </TabsList>
+        {/* Tab Switcher - visually similar to playground mobile tabs or button group */}
+        <div className="flex bg-theme-secondary/30 rounded-lg p-1 border border-theme-secondary">
+          {[
+            { id: "flow", icon: Zap, label: "Flow" },
+            { id: "analytics", icon: BarChart3, label: "Analytics" },
+            { id: "transcript", icon: MessageCircle, label: "Transcript" }
+          ].map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-md text-xs font-medium transition-all ${activeTab === tab.id
+                ? "bg-theme-tertiary text-primary-400 shadow-sm"
+                : "text-theme-muted hover:text-theme-primary"
+                }`}
+            >
+              <tab.icon className="w-3.5 h-3.5" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <button
+          onClick={onReset}
+          className="flex flex-row items-center justify-center text-xs font-semibold px-5 py-2.5 rounded-lg transition-all duration-200 active:scale-[0.97] text-theme-secondary hover:text-primary-400 gap-1 hover:bg-theme-secondary/10"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back
+        </button>
+      </div>
+
+      {/* Dashboard Grid - mimics Playground layout */}
+      <div className="flex flex-col lg:flex-row gap-4 grow overflow-hidden h-full pb-4">
+        {/* Left Panel: User Info (Settings equivalent) */}
+        <div className="lg:w-1/4 shrink-0 flex flex-col gap-4">
+          <Tile title="User Info" className="h-full">
+            <div className="space-y-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-wider text-theme-muted mb-1">Contact</p>
+                <p className="text-xs text-theme-secondary">{consultationData.phone}</p>
+              </div>
+              <div className="w-full border-t border-theme-secondary" />
+
             </div>
+          </Tile>
+        </div>
 
-            <TabsContent value="flow" className="animate-fadeInUp">
-              <FlowTab reportUrl={callUrls.reportUrl} />
-            </TabsContent>
-
-            <TabsContent value="analytics" className="animate-fadeInUp">
-              <AnalyticsTab analyticsUrl={callUrls.analyticsUrl} />
-            </TabsContent>
-
-            <TabsContent value="transcript" className="animate-fadeInUp">
-              <TranscriptTab transcriptUrl={callUrls.transcriptUrl} recordingUrl={callUrls.recordingUrl} />
-            </TabsContent>
-          </Tabs>
+        {/* Center/Right Panel: Main Content */}
+        <div className="grow lg:w-3/4 flex flex-col h-full">
+          <Tile className="h-full grow" title={activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}>
+            <div className="h-full overflow-y-auto pr-1 custom-scrollbar">
+              {activeTab === "flow" && <FlowTab reportUrl={callUrls.reportUrl} />}
+              {activeTab === "analytics" && <AnalyticsTab analyticsUrl={callUrls.analyticsUrl} />}
+              {activeTab === "transcript" && <TranscriptTab transcriptUrl={callUrls.transcriptUrl} recordingUrl={callUrls.recordingUrl} />}
+            </div>
+          </Tile>
         </div>
       </div>
     </div>
