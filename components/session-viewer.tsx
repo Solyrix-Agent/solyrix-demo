@@ -74,7 +74,7 @@ export default function SessionViewer({ callUrls, consultationData, onReset }: S
       {/* Dashboard Grid - mimics Playground layout */}
       <div className="flex flex-col lg:flex-row gap-4 grow overflow-hidden h-full pb-4">
         {/* Left Panel: User Info (Settings equivalent) */}
-        <div className="lg:w-1/4 shrink-0 flex flex-col gap-4">
+        <div className="lg:w-48 xl:w-56 shrink-0 flex flex-col gap-4">
           <Tile title="User Info" className="h-full">
             <div className="space-y-4">
               <div>
@@ -88,7 +88,7 @@ export default function SessionViewer({ callUrls, consultationData, onReset }: S
         </div>
 
         {/* Center/Right Panel: Main Content */}
-        <div className="grow lg:w-3/4 flex flex-col h-full">
+        <div className="grow flex flex-col h-full min-w-0">
           <Tile className="h-full grow" title={activeTab.charAt(0).toUpperCase() + activeTab.slice(1)}>
             <div className="h-full overflow-y-auto pr-1 custom-scrollbar">
               {activeTab === "flow" && <FlowTab reportUrl={callUrls.reportUrl} />}

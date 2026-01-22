@@ -50,9 +50,9 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
 
   if (loading) {
     return (
-      <Card className="border border-gray-200 bg-white shadow-sm">
+      <Card className="border border-theme-secondary bg-theme-card rounded-xl">
         <CardHeader>
-          <CardTitle className="text-black">Conversation Flow</CardTitle>
+          <CardTitle className="text-theme-primary">Conversation Flow</CardTitle>
           <CardDescription>Loading conversation timeline...</CardDescription>
         </CardHeader>
         <CardContent>
@@ -74,9 +74,9 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
 
   if (error) {
     return (
-      <Card className="border border-gray-200 bg-white shadow-sm">
+      <Card className="border border-theme-secondary bg-theme-card rounded-xl">
         <CardContent className="pt-6">
-          <p className="text-red-600">{error}</p>
+          <p className="text-red-400">{error}</p>
         </CardContent>
       </Card>
     )
@@ -106,20 +106,20 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
   const getNodeStyle = (type: string) => {
     switch (type) {
       case 'agent':
-        return 'border-[#88d4f5] bg-[#f0f9ff]'  // Soft blue pastel
+        return 'border-[#88d4f5]/50 bg-[#88d4f5]/10'  // Soft blue
       case 'user':
-        return 'border-[#a8e6cf] bg-[#f0fdf4]'  // Mint green pastel
+        return 'border-[#a8e6cf]/50 bg-[#a8e6cf]/10'  // Mint green
       case 'system':
-        return 'border-[#c5a8ff] bg-[#faf5ff]'  // Lavender pastel
+        return 'border-[#c5a8ff]/50 bg-[#c5a8ff]/10'  // Lavender
       default:
-        return 'border-gray-200 bg-white'
+        return 'border-theme-secondary bg-theme-card'
     }
   }
 
   return (
-    <Card className="border border-gray-200 bg-white shadow-sm">
+    <Card className="border border-theme-secondary bg-theme-card rounded-xl">
       <CardHeader>
-        <CardTitle className="text-black">Conversation Flow</CardTitle>
+        <CardTitle className="text-theme-primary">Conversation Flow</CardTitle>
         <CardDescription>
           {duration.minutes > 0 || duration.seconds > 0
             ? `Call duration: ${duration.minutes}m ${duration.seconds}s • ${flowNodes.length} nodes`
@@ -150,7 +150,7 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
 
                   {/* Node Card */}
                   <div className={`border rounded-md p-3 sm:p-4 transition-all duration-200 ${hoveredNode === node.id
-                    ? 'shadow-lg scale-[1.02] bg-white'
+                    ? 'shadow-lg scale-[1.02] bg-theme-tertiary'
                     : getNodeStyle(node.type)
                     }`}>
                     {/* Node Label (always visible) */}
@@ -161,12 +161,12 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
                             {node.type === 'agent' ? 'Agent' : node.type === 'user' ? 'Customer' : 'System'}
                           </p>
                           {node.metadata?.language && node.metadata.language !== 'en' && (
-                            <span className="text-xs px-2 py-0.5 bg-white rounded-full border border-gray-300 text-gray-600">
+                            <span className="text-xs px-2 py-0.5 bg-theme-secondary/50 rounded-full border border-theme-secondary text-theme-muted">
                               {node.metadata.language.toUpperCase()}
                             </span>
                           )}
                         </div>
-                        <p className="text-sm font-semibold text-black line-clamp-2 sm:line-clamp-none">{node.label}</p>
+                        <p className="text-sm font-semibold text-theme-primary line-clamp-2 sm:line-clamp-none">{node.label}</p>
                       </div>
                       <p className="text-xs text-gray-500 whitespace-nowrap ml-4">
                         {formatTime(node.timestamp)}
@@ -175,9 +175,9 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
 
                     {/* Hover Details - Compact Design */}
                     {hoveredNode === node.id && (
-                      <div className="mt-3 pt-3 border-t border-gray-100 animate-fadeInUp">
+                      <div className="mt-3 pt-3 border-t border-theme-secondary animate-fadeInUp">
                         {/* Raw Message */}
-                        <p className="text-[11px] text-gray-600 leading-relaxed bg-gray-50/80 px-2 py-1.5 rounded-md mb-2 italic">{node.message}</p>
+                        <p className="text-[11px] text-theme-muted leading-relaxed bg-theme-secondary/30 px-2 py-1.5 rounded-md mb-2 italic">{node.message}</p>
 
                         {/* Compact Info Grid */}
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-2 sm:gap-x-3 gap-y-1.5 text-[10px] mb-2">
@@ -216,7 +216,7 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
                         )}
 
                         {/* Footer: IDs & Events */}
-                        <div className="flex items-center justify-between text-[10px] pt-2 border-t border-gray-100">
+                        <div className="flex items-center justify-between text-[10px] pt-2 border-t border-theme-secondary">
                           <div className="flex items-center gap-1 text-gray-400">
                             <Hash className="w-3 h-3" />
                             <span className="font-mono truncate max-w-[120px]">{node.id}</span>
@@ -238,7 +238,7 @@ export default function FlowTab({ reportUrl }: FlowTabProps) {
           </div>
 
           {/* Legend */}
-          <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-200">
+          <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-theme-secondary">
             <p className="text-xs text-gray-500 mb-2 sm:mb-3">Hover over any node to see raw event details</p>
             <div className="flex flex-wrap gap-3 sm:gap-4 text-xs">
               <div className="flex items-center gap-2">

@@ -63,7 +63,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
 
   if (error) {
     return (
-      <Card className="border border-gray-100 bg-white rounded-xl">
+            <Card className="border border-theme-secondary bg-theme-card rounded-xl">
         <CardContent className="pt-6">
           <p className="text-red-500">{error}</p>
         </CardContent>
@@ -91,9 +91,9 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Duration Breakdown */}
-      <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
+      <Card className="border border-theme-secondary bg-theme-card rounded-xl">
         <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+          <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-theme-primary text-sm sm:text-base font-semibold">
             <div className="p-1.5 bg-[#e8ecff] rounded-lg">
               <Timer className="w-4 h-4 text-[#5170ff]" />
             </div>
@@ -128,18 +128,18 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
             <div className="flex flex-col sm:flex-row items-start sm:items-center sm:justify-center gap-2 sm:gap-6 text-xs sm:text-sm">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.mint }}></div>
-                <span className="text-gray-600">Customer</span>
-                <span className="text-gray-800 font-medium">{Math.round(data.duration.human)}s</span>
+                <span className="text-theme-muted">Customer</span>
+                <span className="text-theme-primary font-medium">{Math.round(data.duration.human)}s</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.blue }}></div>
-                <span className="text-gray-600">Agent</span>
-                <span className="text-gray-800 font-medium">{Math.round(data.duration.agent)}s</span>
+                <span className="text-theme-muted">Agent</span>
+                <span className="text-theme-primary font-medium">{Math.round(data.duration.agent)}s</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.gray }}></div>
-                <span className="text-gray-600">Silence</span>
-                <span className="text-gray-800 font-medium">{Math.round(data.duration.silence)}s</span>
+                <span className="text-theme-muted">Silence</span>
+                <span className="text-theme-primary font-medium">{Math.round(data.duration.silence)}s</span>
               </div>
             </div>
           </div>
@@ -149,9 +149,9 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
       {/* Event Types & Sentiment */}
       <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
         {/* Event Types */}
-        <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
+        <Card className="border border-theme-secondary bg-theme-card rounded-xl">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-theme-primary text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#e8ecff] rounded-lg">
                 <BarChart3 className="w-4 h-4 text-[#5170ff]" />
               </div>
@@ -168,8 +168,8 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
                 return (
                   <div key={type} className="space-y-1.5">
                     <div className="flex justify-between text-sm">
-                      <span className="capitalize text-gray-600">{type.replace(/_/g, " ")}</span>
-                      <span className="font-medium text-gray-800">{count}</span>
+                      <span className="capitalize text-theme-muted">{type.replace(/_/g, " ")}</span>
+                      <span className="font-medium text-theme-primary">{count}</span>
                     </div>
                     <div className="w-full bg-gray-100 rounded-full h-2">
                       <div
@@ -188,9 +188,9 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         </Card>
 
         {/* Customer Sentiment - Matching Reference Image Style */}
-        <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
+        <Card className="border border-theme-secondary bg-theme-card rounded-xl">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-theme-primary text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#e8f5e9] rounded-lg">
                 <Smile className="w-4 h-4 text-[#66bb6a]" />
               </div>
@@ -201,23 +201,23 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4">
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.coral }}></div>
-                <span className="text-gray-600 text-sm">Frustrated</span>
-                <span className="text-gray-800 font-semibold ml-auto">{data.sentiment.frustration}%</span>
+                <span className="text-theme-muted text-sm">Frustrated</span>
+                <span className="text-theme-primary font-semibold ml-auto">{data.sentiment.frustration}%</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.yellow }}></div>
-                <span className="text-gray-600 text-sm">Neutral</span>
-                <span className="text-gray-800 font-semibold ml-auto">{data.sentiment.neutral}%</span>
+                <span className="text-theme-muted text-sm">Neutral</span>
+                <span className="text-theme-primary font-semibold ml-auto">{data.sentiment.neutral}%</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.blue }}></div>
-                <span className="text-gray-600 text-sm">Satisfied</span>
-                <span className="text-gray-800 font-semibold ml-auto">{data.sentiment.positive}%</span>
+                <span className="text-theme-muted text-sm">Satisfied</span>
+                <span className="text-theme-primary font-semibold ml-auto">{data.sentiment.positive}%</span>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-3 h-3 rounded-full" style={{ backgroundColor: pastelColors.mint }}></div>
-                <span className="text-gray-600 text-sm">Very Satisfied</span>
-                <span className="text-gray-800 font-semibold ml-auto">{Math.max(0, 100 - data.sentiment.positive - data.sentiment.neutral - data.sentiment.negative)}%</span>
+                <span className="text-theme-muted text-sm">Very Satisfied</span>
+                <span className="text-theme-primary font-semibold ml-auto">{Math.max(0, 100 - data.sentiment.positive - data.sentiment.neutral - data.sentiment.negative)}%</span>
               </div>
             </div>
           </CardContent>
@@ -227,9 +227,9 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
       {/* Keywords & Topics */}
       <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
         {/* Keywords */}
-        <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
+        <Card className="border border-theme-secondary bg-theme-card rounded-xl">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-theme-primary text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#e8ecff] rounded-lg">
                 <Tag className="w-4 h-4 text-[#5170ff]" />
               </div>
@@ -263,9 +263,9 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
         </Card>
 
         {/* Topics */}
-        <Card className="border border-gray-100 bg-white rounded-xl shadow-sm">
+        <Card className="border border-theme-secondary bg-theme-card rounded-xl">
           <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
+            <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-theme-primary text-sm sm:text-base font-semibold">
               <div className="p-1.5 bg-[#fff8e1] rounded-lg">
                 <Target className="w-4 h-4 text-[#f59e0b]" />
               </div>
@@ -298,7 +298,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
       </div>
 
       {/* AI Summary */}
-      <Card className="border border-[#e8ecff] bg-[#f8faff] rounded-xl shadow-sm">
+      <Card className="border border-[#5170ff]/30 bg-[#5170ff]/5 rounded-xl">
         <CardHeader className="pb-3">
           <CardTitle className="flex items-center gap-2 sm:gap-2.5 text-gray-800 text-sm sm:text-base font-semibold">
             <div className="p-1.5 bg-[#e8ecff] rounded-lg">
@@ -308,7 +308,7 @@ export default function AnalyticsTab({ analyticsUrl }: AnalyticsTabProps) {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-gray-600 text-sm sm:text-base leading-relaxed">{data.summary}</p>
+          <p className="text-theme-secondary text-sm sm:text-base leading-relaxed">{data.summary}</p>
         </CardContent>
       </Card>
     </div>

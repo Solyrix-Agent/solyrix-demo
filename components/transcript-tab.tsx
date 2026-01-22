@@ -1,12 +1,12 @@
 "use client"
 
 import {
-  AudioPlayerButton,
-  AudioPlayerDuration,
-  AudioPlayerProvider,
-  AudioPlayerSpeedButtonGroup,
-  AudioPlayerTime,
-  useAudioPlayer,
+    AudioPlayerButton,
+    AudioPlayerDuration,
+    AudioPlayerProvider,
+    AudioPlayerSpeedButtonGroup,
+    AudioPlayerTime,
+    useAudioPlayer,
 } from "@/components/ui/audio-player"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Orb } from "@/components/ui/orb"
@@ -152,7 +152,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
   if (loading) {
     return (
       <div className="flex flex-col-reverse md:grid md:grid-cols-[2fr_1fr] gap-4 sm:gap-6">
-        <Card className="border border-gray-200 bg-white shadow-sm">
+              <Card className="border border-theme-secondary bg-theme-card rounded-xl">
           <CardHeader>
             <Skeleton className="h-6 w-1/3 bg-gray-100" />
           </CardHeader>
@@ -164,7 +164,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
             </div>
           </CardContent>
         </Card>
-        <Card className="border border-gray-200 bg-white shadow-sm">
+              <Card className="border border-theme-secondary bg-theme-card rounded-xl">
           <CardHeader>
             <Skeleton className="h-6 w-1/2 bg-gray-100" />
           </CardHeader>
@@ -178,7 +178,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
 
   if (error) {
     return (
-      <Card className="border border-gray-200 bg-white shadow-sm">
+            <Card className="border border-theme-secondary bg-theme-card rounded-xl">
         <CardContent className="pt-6">
           <p className="text-red-600">{error}</p>
         </CardContent>
@@ -189,9 +189,9 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
   return (
     <div className="flex flex-col-reverse md:grid md:grid-cols-[2fr_1fr] gap-4 sm:gap-6">
       {/* Left Column: Transcript Chat */}
-      <Card className="border border-gray-200 bg-white shadow-sm">
+            <Card className="border border-theme-secondary bg-theme-card rounded-xl">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2.5 text-black">
+          <CardTitle className="flex items-center gap-2.5 text-theme-primary">
             <div className="p-1.5 bg-blue-50 rounded-lg">
               <MessageSquare className="w-5 h-5 text-[#5170ff]" />
             </div>
@@ -219,13 +219,13 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
                       {message.speaker === "agent" ? "Agent" : "Customer"}
                     </span>
                     {message.language !== "en" && (
-                      <span className="text-xs px-2 py-0.5 bg-white rounded-full border border-gray-300 text-gray-600">
+                      <span className="text-xs px-2 py-0.5 bg-theme-secondary/50 rounded-full border border-theme-secondary text-theme-muted">
                         {message.language.toUpperCase()}
                       </span>
                     )}
                   </div>
-                  <p className="text-xs sm:text-sm text-black leading-relaxed">{message.text}</p>
-                  <p className="text-[10px] sm:text-xs text-gray-500 mt-1.5 sm:mt-2">{formatTimestamp(message.timestamp)}</p>
+                  <p className="text-xs sm:text-sm text-theme-primary leading-relaxed">{message.text}</p>
+                  <p className="text-[10px] sm:text-xs text-theme-muted mt-1.5 sm:mt-2">{formatTimestamp(message.timestamp)}</p>
                 </div>
               </div>
             ))}
@@ -234,9 +234,9 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
       </Card>
 
       {/* Right Column: Recording Player */}
-      <Card className="border border-gray-200 bg-white shadow-sm h-fit md:sticky md:top-4">
+      <Card className="border border-theme-secondary bg-theme-card rounded-xl h-fit md:sticky md:top-4">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2.5 text-black">
+          <CardTitle className="flex items-center gap-2.5 text-theme-primary">
             <div className="p-1.5 bg-gray-100 rounded-lg">
               <Headphones className="w-5 h-5 text-gray-700" />
             </div>
@@ -277,14 +277,14 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
             </div>
 
             {/* Recording Info */}
-            <div className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm pt-2 sm:pt-3 border-t border-gray-100">
+            <div className="space-y-1.5 sm:space-y-2 text-xs sm:text-sm pt-2 sm:pt-3 border-t border-theme-secondary">
               <div className="flex justify-between items-center">
-                <span className="text-gray-600">Format</span>
-                <span className="font-medium text-black">OGG</span>
+                <span className="text-theme-muted">Format</span>
+                <span className="font-medium text-theme-primary">OGG</span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-gray-600">Status</span>
-                <span className="font-medium text-black flex items-center gap-1.5">
+                <span className="font-medium text-theme-primary flex items-center gap-1.5">
                   {player.isPlaying ? (
                     <><Play className="w-3.5 h-3.5 text-[#5170ff] fill-[#5170ff]" /><span>Playing</span></>
                   ) : player.activeItem ? (
@@ -306,7 +306,7 @@ function TranscriptTabContent({ transcriptUrl, recordingUrl }: TranscriptTabProp
             {/* Download Button */}
             <button
               onClick={handleDownload}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors text-gray-700"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2 border border-theme-secondary rounded-md hover:bg-theme-secondary/30 transition-colors text-theme-secondary"
             >
               <Download className="w-4 h-4" />
               <span className="text-sm font-medium">Download Recording</span>
